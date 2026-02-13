@@ -1,33 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahmoud Adel | AI Engineer Portfolio</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Mahmoud Adel | AI Engineer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* --- General Setup & Dark Mode Variables --- */
+        /* --- المتغيرات الكونية وتعريف الألوان للوضعين --- */
         :root {
-            --bg-color: #0f172a;       /* Deep Dark Blue/Black */
-            --card-bg: #1e293b;        /* Lighter Dark for Cards */
-            --text-primary: #f8fafc;   /* White-ish */
-            --text-secondary: #94a3b8; /* Light Gray */
-            --accent: #38bdf8;         /* Cyan Blue (AI/Tech Vibe) */
-            --accent-hover: #0ea5e9;
+            /* متغيرات ثابتة لا تتغير (تدرجات لونية) */
+            --gradient-blue: #60a5fa;
+            --gradient-pink: #e879f9;
+            --gradient-main: linear-gradient(135deg, #60a5fa 0%, #e879f9 100%);
+            --primary-btn: #3b82f6;
+            --primary-btn-hover: #2563eb;
+            --menu-bg: #ffffff;
+
+        }
+
+        /* ألوان الوضع الليلي (Dark Mode) */
+        [data-theme="dark"] {
+            --bg-color: #020617;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --card-border: rgba(255, 255, 255, 0.05);
+            --nav-bg: rgba(2, 6, 23, 0.7);
+            --bg-image: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #020617 70%);
+            --skill-bg: rgba(255, 255, 255, 0.03);
+            --shadow-color: rgba(0,0,0,0.5);
+            --menu-bg: #0f172a;
+
+        }
+
+        /* ألوان الوضع النهاري (Light Mode) */
+        [data-theme="light"] {
+            --bg-color: #f0f9ff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --card-bg: rgba(255, 255, 255, 0.65); /* زجاجي فاتح */
+            --card-border: rgba(96, 165, 250, 0.2);
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --bg-image: radial-gradient(circle at 50% 0%, #dbeafe 0%, #f0f9ff 70%);
+            --skill-bg: rgba(255, 255, 255, 0.6);
+            --shadow-color: rgba(96, 165, 250, 0.2);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Inter, system-ui, sans-serif;
             scroll-behavior: smooth;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
         }
 
         body {
             background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.6;
+            color: var(--text-main);
+            background-image: var(--bg-image);
+            background-attachment: fixed;
+            min-height: 100vh;
         }
 
         a { text-decoration: none; color: inherit; transition: 0.3s; }
@@ -38,186 +71,222 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 10%;
-            background-color: rgba(15, 23, 42, 0.95);
+            padding: 15px 8%;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid #334155;
+            backdrop-filter: blur(12px);
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--card-border);
         }
 
-        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; color: var(--text-main); }
         
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a:hover { color: var(--accent); }
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+        .nav-links a { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--text-main); text-shadow: 0 0 10px rgba(96, 165, 250, 0.5); }
 
-        /* --- Hero Section (Updated with Image) --- */
+        .nav-btn {
+            background: var(--gradient-main);
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .nav-btn:hover { box-shadow: 0 0 15px rgba(96, 165, 250, 0.4); }
+
+        /* زر التبديل (Theme Toggle) */
+        .theme-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+        .theme-toggle-btn:hover {
+            background: var(--card-border);
+            transform: rotate(15deg);
+        }
+        .menu-toggle { display: none; } /* مخفي في اللابتوب */
+
+
+        /* --- Hero Section --- */
         header {
-            min-height: 100vh; /* Changed to min-height to accommodate image */
+            padding-top: 150px;
+            padding-bottom: 80px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 120px 20px 50px; /* Added top padding for navbar */
-            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 70%);
+            max-width: 900px;
+            margin: 0 auto;
         }
 
-        /* --- New Profile Image Styles --- */
-        .profile-img-container {
-            margin-bottom: 30px;
+        .profile-img-wrapper {
+            width: 160px; height: 160px; padding: 4px;
+            background: var(--gradient-main);
+            border-radius: 50%; margin-bottom: 30px;
         }
-
         .profile-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%; /* Circular image */
-            object-fit: cover; /* Ensures image doesn't stretch */
-            border: 4px solid var(--accent); /* Border matching the theme */
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.3); /* Subtle glowing effect */
-        }
-        /* -------------------------------- */
-
-        header h1 {
-            font-size: 3.5rem;
-            margin-bottom: 10px;
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+            border: 4px solid var(--bg-color);
         }
 
-        header h1 span { color: var(--accent); }
+        h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -1px; color: var(--text-main); }
+        h2 { font-size: 2rem; font-weight: 700; margin-bottom: 20px; color: var(--text-main); }
         
-        header h2 {
-            font-size: 1.8rem;
-            color: var(--text-secondary);
-            margin-bottom: 20px;
+        .gradient-text {
+            background: var(--gradient-main); -webkit-background-clip: text; background-clip: text; color: transparent;
         }
 
-        header p {
-            max-width: 600px;
-            color: var(--text-secondary);
-            margin-bottom: 30px;
-        }
+        .hero-desc { color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; max-width: 650px; margin-bottom: 30px; }
 
-        .btn {
-            padding: 12px 30px;
-            background-color: var(--accent);
-            color: #0f172a;
-            border-radius: 5px;
-            font-weight: bold;
-            border: 2px solid var(--accent);
-            display: inline-block; /* Fix for buttons next to each other */
-            margin: 5px;
+        .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: var(--primary-btn); color: white; padding: 12px 28px; border-radius: 8px; font-weight: 600; }
+        .btn-primary:hover { transform: translateY(-2px); background: var(--primary-btn-hover); box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3); }
+        
+        .btn-outline { 
+            background: transparent; 
+            border: 1px solid var(--text-muted); 
+            color: var(--text-main); 
+            padding: 12px 28px; 
+            border-radius: 8px; 
         }
+        .btn-outline:hover { background: var(--card-border); border-color: var(--text-main); }
 
-        .btn:hover {
-            background-color: transparent;
-            color: var(--accent);
-        }
+        /* --- General Section Style --- */
+        section { padding: 80px 8%; scroll-margin-top: 60px; }
+        .section-title { font-size: 2.2rem; margin-bottom: 50px; text-align: center; color: var(--text-main); }
+        .section-title span { border-bottom: 3px solid var(--gradient-blue); padding-bottom: 10px; }
 
-        /* --- Section Styling --- */
-        section { padding: 80px 10%; scroll-margin-top: 70px; /* Fix for fixed navbar covering titles */ }
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-            position: relative;
+        /* --- About Section (Glass Card) --- */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 16px;
+            transition: 0.3s;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
         }
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background: var(--accent);
-            margin: 10px auto;
-        }
+        .about-text { text-align: center; font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); max-width: 800px; margin: 0 auto; }
+        .about-text strong { color: var(--text-main); }
 
         /* --- Skills Section --- */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .skill-box {
+            background: var(--skill-bg);
+            border: 1px solid var(--card-border);
+            padding: 25px; border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
-
-        .skill-category {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid #334155;
-        }
-
-        .skill-category h3 { color: var(--accent); margin-bottom: 15px; }
-        
+        .skill-box h3 { color: var(--gradient-blue); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
         .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
         .skill-tag {
-            background: #334155;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 0.9rem;
+            background: var(--card-border); color: var(--text-main); padding: 6px 12px; border-radius: 6px; font-size: 0.9rem; border: 1px solid transparent; transition: 0.3s;
         }
+        .skill-box:hover .skill-tag { border-color: rgba(96, 165, 250, 0.3); }
 
         /* --- Projects Section --- */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
         .project-card {
             background: var(--card-bg);
-            padding: 25px;
-            border-radius: 10px;
-            transition: transform 0.3s;
-            border: 1px solid #334155;
+            border: 1px solid var(--card-border);
+            padding: 25px; border-radius: 16px; transition: 0.3s; position: relative; overflow: hidden;
         }
-
-        .project-card:hover { transform: translateY(-5px); border-color: var(--accent); }
-
-        .project-card h3 { margin-bottom: 10px; font-size: 1.4rem; }
-        .project-card p { color: var(--text-secondary); margin-bottom: 15px; font-size: 0.95rem; }
+        .project-card:hover { transform: translateY(-5px); border-color: var(--gradient-blue); box-shadow: 0 10px 30px -10px var(--shadow-color); }
         
-        .tech-stack { font-size: 0.85rem; color: var(--accent); margin-bottom: 20px; }
+        .project-card h3 { font-size: 1.4rem; margin-bottom: 10px; color: var(--text-main); }
+        .project-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.6; }
         
-        .project-links a {
-            margin-right: 15px;
-            font-size: 0.9rem;
-            color: var(--text-primary);
-            display: inline-block;
-        }
-        .project-links a:hover { color: var(--accent); }
+        .tech-stack { margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .tech-badge { font-size: 0.75rem; color: var(--gradient-blue); background: rgba(96, 165, 250, 0.1); padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(96, 165, 250, 0.1); }
 
-        /* --- Education & Contact --- */
+        .project-links a { color: var(--text-main); font-size: 0.9rem; margin-right: 15px; opacity: 0.8; }
+        .project-links a:hover { opacity: 1; color: var(--gradient-blue); }
+
+        /* --- Education Section --- */
         .edu-card {
             background: var(--card-bg);
-            padding: 20px;
-            border-left: 4px solid var(--accent);
-            margin-bottom: 20px;
+            border-left: 4px solid var(--gradient-blue);
+            padding: 25px; border-radius: 0 12px 12px 0;
+            max-width: 800px; margin: 0 auto;
+            border: 1px solid var(--card-border);
+            border-left: 4px solid var(--gradient-blue);
         }
 
-        .contact-info {
-            text-align: center;
-            font-size: 1.2rem;
+        /* --- Contact Section --- */
+        .contact-container { text-align: center; background: var(--card-bg); padding: 40px; border-radius: 20px; max-width: 600px; margin: 0 auto; border: 1px solid var(--card-border); }
+        .contact-item { margin-bottom: 15px; font-size: 1.1rem; color: var(--text-muted); }
+        .contact-item i { color: var(--gradient-blue); margin-right: 10px; }
+        
+        .social-links { margin-top: 30px; display: flex; justify-content: center; gap: 20px; }
+        .social-btn {
+            width: 50px; height: 50px; border-radius: 50%; background: var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: 0.3s; border: 1px solid var(--card-border); color: var(--text-main);
         }
-        .contact-info p { margin-bottom: 10px; }
-        .social-icons { margin-top: 20px; font-size: 1.5rem; }
-        .social-icons a { margin: 0 15px; }
+        .social-btn:hover { background: var(--gradient-main); color: white; transform: scale(1.1); border-color: transparent; }
 
-        /* --- Footer --- */
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #020617;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
+        /* Footer */
+        footer { text-align: center; padding: 40px; color: var(--text-muted); border-top: 1px solid var(--card-border); margin-top: 50px; font-size: 0.9rem; }
 
-        /* Responsive */
         @media (max-width: 768px) {
-            header { padding-top: 100px; }
-            header h1 { font-size: 2.5rem; }
+            
             nav { padding: 15px 5%; }
-            .nav-links { display: none; } /* Simplified for mobile */
-            section { padding: 60px 5%; }
-            .profile-img { width: 150px; height: 150px; }
+
+            /* إخفاء الروابط العادية وإظهار زر القائمة */
+            .menu-toggle { display: flex; }
+            
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--menu-bg);
+                flex-direction: column;
+                padding: 30px 0;
+                border-bottom: 1px solid var(--card-border);
+                gap: 20px;
+                transform: translateY(-150%); /* مخفية للأعلى */
+                transition: transform 0.4s ease;
+                z-index: 999;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            }
+
+            /* الكلاس الذي سيضيفه الجافاسكربت لإظهار القائمة */
+            .nav-links.active { transform: translateY(0); }
+
+            /* تكبير الروابط في الموبايل */
+            .nav-links a { font-size: 1.2rem; display: block; width: 100%; text-align: center; padding: 10px 0; }
+
+            /* Hero Section Mobile */
+            header { padding-top: 120px; }
+            h1 { font-size: 2.2rem; } /* تصغير العنوان الرئيسي */
+            h2 { font-size: 1.4rem; }
+            .hero-desc { font-size: 1rem; padding: 0 10px; }
+            
+            .btn-group { flex-direction: column; width: 100%; }
+            .btn-group a { width: 100%; text-align: center; }
+
+            /* General Sections Mobile */
+            section { padding: 50px 5%; }
+            .section-title { font-size: 1.8rem; margin-bottom: 30px; }
+
+            /* Projects & Skills grids to 1 column on small phones */
+            .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+            
+            .about-text { font-size: 1rem; text-align: left; } /* تحسين القراءة */
         }
     </style>
 </head>
@@ -225,127 +294,173 @@
 
     <nav>
         <div class="logo">Mahmoud.AI</div>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="#about" onclick="closeMenu()">About</a>
+            <a href="#skills" onclick="closeMenu()">Skills</a>
+            <a href="#projects" onclick="closeMenu()">Projects</a>
+            <a href="#education" onclick="closeMenu()">Education</a>
+            <a href="#contact" onclick="closeMenu()">Contact</a>
+        </div>
+<!-- 
         <div class="nav-links">
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+            <a href="#education">Education</a>
+        </div> -->
+        
+        <div style="display: flex; align-items: center;gap: 15px;">
+            <a href="Mahmoud_Adel_CV.pdf" download class="nav-btn">
+                <i class="fas fa-download"></i> Resume
+            </a>
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="icon-btn menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </nav>
 
     <header>
-        <div class="profile-img-container">
+
+        <div class="profile-img-wrapper">
             <img src="profile.jpg" alt="Mahmoud Adel" class="profile-img">
         </div>
 
-        <h1>Hello, I'm <span>Mahmoud Adel</span></h1>
-        <h2>AI Engineer | Computer Science Graduate</h2>
-        <p>Specialized in Deep Learning, Computer Vision, and Building Intelligent Systems. Turning raw data into valuable insights.</p>
-        <br>
-        <div>
-            <a href="#contact" class="btn">Contact Me</a>
-            <a href="#projects" class="btn" style="background:transparent; color:white; border-color:white;">View Work</a>
+        <h1>Mahmoud Adel</h1>
+        <h2><span class="gradient-text">AI Engineer</span> & Computer Scientist</h2>
+        
+        <p class="hero-desc">
+            Specialized in Deep Learning, Computer Vision, and Building Intelligent Systems. 
+            Turning raw data into valuable insights using modern AI technologies.
+        </p>
+
+        <div class="btn-group">
+            <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="#contact" class="btn-outline">Contact Me</a>
+            <a href="Mahmoud_Adel_CV.pdf" download class="btn-outline">
+            <i class="fas fa-download"></i> Resume
+            </a>
+            
         </div>
     </header>
 
     <section id="about">
-        <h2 class="section-title">About Me</h2>
-        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-            <p style="font-size: 1.1rem; color: var(--text-secondary);">
+        <h2 class="section-title"><span>About Me</span></h2>
+        <div class="glass-card">
+            <p class="about-text">
                 I am an AI Engineer and Computer Science graduate from Thebes Academy (GPA 3.35). 
-                I am deeply interested in Data Analytics, Machine Learning, and Artificial Intelligence. 
-                I have hands-on experience developing projects using Python, TensorFlow, and Scikit-learn, 
-                and I thrive in collaborative environments solving real-world challenges.
+                Passionate about solving complex problems using <strong>Data Analytics</strong>, <strong>Machine Learning</strong>, and <strong>Artificial Intelligence</strong>. 
+                I have hands-on experience developing projects using Python, TensorFlow, and Scikit-learn, and I thrive in collaborative environments solving real-world challenges.
             </p>
         </div>
     </section>
 
     <section id="skills">
-        <h2 class="section-title">Technical Skills</h2>
+        <h2 class="section-title"><span>Technical Arsenal</span></h2>
         <div class="skills-grid">
-            <div class="skill-category">
+            <div class="skill-box">
                 <h3><i class="fas fa-brain"></i> AI & Deep Learning</h3>
                 <div class="skill-tags">
-                    <span class="skill-tag">TensorFlow & Keras</span>
-                    <span class="skill-tag">CNN / RNN / LSTM</span>
-                    <span class="skill-tag">Computer Vision</span>
+                    <span class="skill-tag">TensorFlow</span>
+                    <span class="skill-tag">Keras</span>
+                    <span class="skill-tag">CNN / RNN</span>
+                    <span class="skill-tag">OpenCV</span>
                     <span class="skill-tag">NLP</span>
-                    <span class="skill-tag">Scikit-learn</span>
                 </div>
             </div>
             
-            <div class="skill-category">
-                <h3><i class="fas fa-chart-bar"></i> Data Analysis</h3>
+            <div class="skill-box">
+                <h3><i class="fas fa-chart-pie"></i> Data Science</h3>
                 <div class="skill-tags">
                     <span class="skill-tag">Pandas</span>
                     <span class="skill-tag">NumPy</span>
-                    <span class="skill-tag">Matplotlib & Seaborn</span>
+                    <span class="skill-tag">Matplotlib</span>
                     <span class="skill-tag">Data Cleaning</span>
-                    <span class="skill-tag">Feature Engineering</span>
+                    <span class="skill-tag">Scikit-learn</span>
                 </div>
             </div>
 
-            <div class="skill-category">
+            <div class="skill-box">
                 <h3><i class="fas fa-code"></i> Programming</h3>
                 <div class="skill-tags">
                     <span class="skill-tag">Python</span>
                     <span class="skill-tag">C++</span>
                     <span class="skill-tag">Java</span>
-                    <span class="skill-tag">SQL & MySQL</span>
-                    <span class="skill-tag">OOP & Data Structures</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">OOP</span>
                 </div>
             </div>
 
-            <div class="skill-category">
-                <h3><i class="fas fa-tools"></i> Tools</h3>
+            <div class="skill-box">
+                <h3><i class="fas fa-laptop-code"></i> Tools</h3>
                 <div class="skill-tags">
                     <span class="skill-tag">Git & GitHub</span>
                     <span class="skill-tag">Google Colab</span>
                     <span class="skill-tag">Kaggle</span>
-                    <span class="skill-tag">Jupyter Notebook</span>
+                    <span class="skill-tag">Jupyter</span>
                 </div>
             </div>
         </div>
     </section>
 
     <section id="projects">
-        <h2 class="section-title">Featured Projects</h2>
+        <h2 class="section-title"><span>Featured Projects</span></h2>
         <div class="projects-grid">
             
             <div class="project-card">
                 <h3>Brain Tumor Detection</h3>
                 <p>Built a deep learning model using Convolutional Neural Networks (CNN) to classify brain MRI images and detect tumors with high accuracy.</p>
-                <div class="tech-stack">Python • TensorFlow • CNN • Image Processing</div>
+                <div class="tech-stack">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">TensorFlow</span>
+                    <span class="tech-badge">Medical AI</span>
+                </div>
                 <div class="project-links">
-                    <a href="#"><i class="fab fa-github"></i> View Code</a>
+                    <a href="https://www.kaggle.com/code/your-notebook" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Kaggle Notebook
+                    <a href="#"><i class="fab fa-github"></i> Source Code</a>
                     <a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                 </div>
             </div>
 
             <div class="project-card">
                 <h3>Siamese Face Verification</h3>
-                <p>Implemented a Siamese Neural Network for face verification, enabling the system to determine if two input face images belong to the same person.</p>
-                <div class="tech-stack">Python • Keras • Deep Learning</div>
+                <p>Implemented a Siamese Neural Network for one-shot face verification, enabling the system to determine if two input images belong to the same person.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">Keras</span>
+                    <span class="tech-badge">Siamese Networks</span>
+                    <span class="tech-badge">OpenCV</span>
+                </div>
                 <div class="project-links">
-                    <a href="#"><i class="fab fa-github"></i> View Code</a>
+                    <a href="#"><i class="fab fa-github"></i> Source Code</a>
                 </div>
             </div>
 
             <div class="project-card">
                 <h3>Sentiment Analysis</h3>
-                <p>Developed a Machine Learning model to analyze and classify text reviews into positive or negative sentiments.</p>
-                <div class="tech-stack">Python • NLP • Scikit-learn</div>
+                <p>Developed a Machine Learning model to analyze text reviews and classify them into positive or negative sentiments for customer feedback analysis.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">NLP</span>
+                    <span class="tech-badge">Scikit-learn</span>
+                    <span class="tech-badge">Pandas</span>
+                </div>
                 <div class="project-links">
-                    <a href="#"><i class="fab fa-github"></i> View Code</a>
+                    <a href="#"><i class="fab fa-github"></i> Source Code</a>
                 </div>
             </div>
 
             <div class="project-card">
                 <h3>Chest X-Ray Diagnosis</h3>
-                <p>Comprehensive analysis of chest X-ray image data to detect lung diseases using deep learning models and advanced preprocessing.</p>
-                <div class="tech-stack">Python • Computer Vision • Medical AI</div>
+                <p>Comprehensive analysis of chest X-ray image data to detect lung diseases using deep learning models and advanced preprocessing techniques.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">Computer Vision</span>
+                    <span class="tech-badge">Deep Learning</span>
+                </div>
                 <div class="project-links">
-                    <a href="#"><i class="fab fa-github"></i> View Code</a>
+                    <a href="#"><i class="fab fa-github"></i> Source Code</a>
                 </div>
             </div>
 
@@ -353,32 +468,85 @@
     </section>
 
     <section id="education">
-        <h2 class="section-title">Education</h2>
+        <h2 class="section-title"><span>Education</span></h2>
         <div class="edu-card">
-            <h3>Bachelor's Degree in Computer Science</h3>
-            <p style="color: var(--accent);">Thebes Academy | 2021 - 2025</p>
-            <p>Graduated with a GPA of 3.35. Focused on Software Engineering, Algorithms, and Artificial Intelligence.</p>
+            <h3 style="color: var(--text-main); margin-bottom: 5px;">Bachelor's Degree in Computer Science</h3>
+            <p style="color: var(--gradient-blue); font-weight: 600;">Thebes Academy | 2021 - 2025</p>
+            <p style="color: var(--text-muted); margin-top: 10px;">
+                Graduated with a GPA of 3.35.<br>
+                Major focus on Software Engineering, Algorithms, and Artificial Intelligence.
+            </p>
         </div>
     </section>
 
-    <section id="contact" style="background-color: #0b1120;">
-        <h2 class="section-title">Get In Touch</h2>
-        <div class="contact-info">
-            <p><i class="fas fa-envelope" style="color:var(--accent)"></i> mahmoudadel01061@gmail.com</p>
-            <p><i class="fas fa-phone" style="color:var(--accent)"></i> +20 106 190 2094</p>
-            <p><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Benisuef, Egypt</p>
+    <section id="contact">
+        <h2 class="section-title"><span>Let's Connect</span></h2>
+        <div class="contact-container">
+            <p style="margin-bottom: 30px; color: var(--text-main);">
+                I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            </p>
             
-            <div class="social-icons">
-                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-kaggle"></i></a>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i> mahmoudadel01061@gmail.com
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i> +20 106 190 2094
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i> Benisuef, Egypt
+            </div>
+
+            <div class="social-links">
+                <a href="#" target="_blank" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" target="_blank" class="social-btn"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank" class="social-btn"><i class="fab fa-kaggle"></i></a>
             </div>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2026 Mahmoud Adel. All Rights Reserved.</p>
+        <p>&copy; 2026 Mahmoud Adel. Designed with <i class="fas fa-heart" style="color: var(--gradient-pink)"></i> and AI.</p>
     </footer>
 
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        const icon = toggleBtn.querySelector('i');
+
+        // التحقق من الوضع المحفوظ في الذاكرة المحلية
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', savedTheme);
+        updateIcon(savedTheme);
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+        // --- Mobile Menu Logic ---
+        const navLinks = document.getElementById('navLinks');
+        
+        function toggleMenu() {
+            navLinks.classList.toggle('active');
+        }
+
+        // إغلاق القائمة عند الضغط على أي رابط
+        function closeMenu() {
+            navLinks.classList.remove('active');
+        }
+    </script>
 </body>
 </html>
